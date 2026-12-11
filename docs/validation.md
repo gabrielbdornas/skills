@@ -1,65 +1,40 @@
-# Validation
+# Collection validation
 
-Using the skill requires no test dependencies.
-Maintainers can optionally install a pinned Markdownlint CLI2 in a temporary directory to verify the bundled configurations.
-The tests require Python 3 and an explicitly provided checker executable.
+Validation follows the changed skill and the behavior affected by the change.
+There is no collection-wide runtime, linter, or behavioral test suite required by every skill.
 
-## Run the checks
+## Review a change
 
-Set `MARKDOWNLINT_CLI2` to an existing Markdownlint CLI2 executable, then run from the repository root:
+Check that the skill's metadata identifies its purpose and when it should be used.
+Verify that bundled links resolve and that individually installed skills do not require files outside their own folder.
+Confirm that required tools, optional tools, and setup permissions are documented accurately.
+Run the changed skill's documented checks when the change affects the behavior they cover.
+For documentation moves, check resource paths, command working directories, and test discovery.
 
-```bash
-python -m unittest discover -s tests -v
-"$MARKDOWNLINT_CLI2" --config skills/markdown-writing/assets/document.markdownlint.jsonc "**/*.md"
-```
+Report the commands run, their results, and checks that could not be performed.
+A format validator does not establish that an agent follows instructions correctly.
+Passing one skill's tests says nothing about another skill.
 
-The test suite fails with setup guidance if the checker is missing.
-It does not download dependencies or silently mark missing tooling as a successful check.
-The suite creates isolated temporary files, runs check-only commands, and verifies that working files and the Git index remain unchanged.
+## Skill validation procedures
 
-If the skill-creator validator is available in the current client installation, also run its `quick_validate.py` against `skills/markdown-writing`.
-That validator checks the skill envelope, not the quality of its decisions.
-
-## Automated coverage
-
--   Long sentence lines, proper names, UTF-8 text, and YAML frontmatter.
--   Four-space unordered nesting and nested fenced code.
--   Numbered lists continuing through 10 with varying marker padding.
--   Rejected heading jumps, duplicate H1s, missing blank lines, repeated list numbers, and unlabelled code fences.
--   Issue fragments without a redundant title.
--   Missing final newlines and trailing blank lines.
--   Check-only behavior with staged content that differs from the working copy.
--   All bundled Markdown documents passing the document profile.
-
-## Editorial scenarios
-
-These scenarios require an agent review and, where applicable, a preview in the actual renderer.
-Passing Markdownlint does not establish that they passed.
-
-| Scenario | Expected behavior |
+| Skill | Procedure |
 | --- | --- |
-| Write a GitHub README mentioning GitHub, API, and Dr. Silva | Preserve names and abbreviations, use sentence lines, avoid a blind period splitter |
-| Write two Portuguese sentences inside one list item | Keep both in the same item with aligned continuation text |
-| Review a raw capture or derived wiki page | Respect ownership, report issues without unauthorized rewriting |
-| Edit a quotation containing unusual punctuation | Preserve the quotation verbatim |
-| Prepare an issue body | Use the fragment profile and check destination-specific line breaks |
-| Update a published heading with incoming links | Preserve a supported stable anchor or explain the link impact |
-| Review a project using a conflicting formatter | Follow its explicit conventions or ask before changing the policy |
-| Invoke the skill without Markdownlint installed | Perform editorial review and disclose that automated linting did not run |
+| [markdown-writing](../skills/markdown-writing/README.md) | [Markdown writing validation](../skills/markdown-writing/references/validation.md) |
 
-## Validation record
+## Client compatibility evidence
 
-The optional configuration targets Markdownlint CLI2 `0.24.2`.
-On December 11, 2026, the initial bundle passed the following checks:
+Distinguish these checks when reporting support:
 
-| Check | Result |
-| --- | --- |
-| Skill-creator frontmatter validation | Passed |
-| Markdownlint behavior suite | 13 tests passed |
-| Markdownlint over the seven bundled Markdown files | Passed with no issues |
-| Dependency installation | Checker installed only in a temporary test directory |
-| GitHub and Obsidian visual previews | Not run |
-| Live Claude and Codex skill invocations | Not run |
+-   Filesystem registration resolves to the intended files.
+-   A fresh client session discovers and loads the skill.
+-   A realistic task produces the expected result within the authorized scope.
 
-Client path checks and live invocations must be reported separately.
-Update this record when preparing a release.
+Record the client version and relevant environment when testing compatibility.
+Do not describe a live invocation as tested merely because a symbolic link resolves.
+Keep domain-specific scenarios and results with the skill they validate.
+
+## Collection documentation review
+
+Root instructions must still make sense when the collection gains skills for unrelated domains.
+Named skills belong in catalogs and navigation links, not as the assumed subject of general procedures.
+Keep contributor requirements in `AGENTS.md` and skill usage instructions in the corresponding skill folder.

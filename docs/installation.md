@@ -4,9 +4,13 @@
 
 For colleagues and other machines, the optional [Skills CLI](https://github.com/vercel-labs/skills/blob/main/docs/commands.md) provides source tracking and update commands.
 It requires Node.js, independently of the skill's own runtime requirements.
+Choose a skill name from the [catalog](../README.md#available-skills).
+Replace `your-skill-name` below with that name.
+The following commands reuse the shell variable `skill_name`.
 
 ```bash
-npx skills add gabrielbdornas/skills --skill markdown-writing --global --agent claude-code codex
+skill_name=your-skill-name
+npx skills add gabrielbdornas/skills --skill "$skill_name" --global --agent claude-code codex
 ```
 
 Choose the symlink method to share one installed copy across the selected clients.
@@ -18,7 +22,7 @@ Check and apply updates deliberately:
 
 ```bash
 npx skills check
-npx skills update markdown-writing --global
+npx skills update "$skill_name" --global
 ```
 
 This downloads local files from GitHub, not a live connection read on every invocation.
@@ -31,12 +35,12 @@ One checkout can serve several local clients.
 The client-specific directories contain links to a shared skill path, not independent copies.
 
 ```text
-Your checkout/skills/markdown-writing/
+Your checkout/skills/<skill-name>/
     ↑
-~/.agents/skills/markdown-writing
+~/.agents/skills/<skill-name>
     ↑
-~/.claude/skills/markdown-writing
-~/.codex/skills/markdown-writing
+~/.claude/skills/<skill-name>
+~/.codex/skills/<skill-name>
 ```
 
 Keep the checkout in a stable location.
@@ -60,12 +64,13 @@ No remote repository or release is required for local use.
 
 These commands use GNU `ln -T` to refuse an existing destination instead of accidentally creating a link inside it.
 They do not overwrite existing files or links.
+Replace `your-skill-name` with a name from the catalog before running the block.
 
 ```bash
 (
 set -eu
 skills_repo="$(pwd -P)"
-skill_name=markdown-writing
+skill_name=your-skill-name
 test -f "$skills_repo/skills/$skill_name/SKILL.md"
 mkdir -p "$HOME/.agents/skills" "$HOME/.claude/skills" "$HOME/.codex/skills"
 ln -sT "$skills_repo/skills/$skill_name" "$HOME/.agents/skills/$skill_name"
@@ -79,9 +84,8 @@ If a destination already exists, inspect it before proceeding.
 An existing link to this same target requires no action.
 Do not add force flags to replace a different skill silently.
 
-The shared location matches Gabriel's `~/.agents/skills/<name>/` convention.
+The shared registration path is `~/.agents/skills/<name>/`.
 It is a stable link to the canonical files in this checkout.
-Existing skills such as `tether` do not need to move into this repository.
 
 ## Install the whole collection
 
@@ -91,23 +95,22 @@ Avoid installing every skill automatically just because one was requested.
 
 ## Verify the links and invocation
 
-For the Markdown skill, these commands should print the same resolved directory:
+With `skill_name` set to the installed skill name, these commands should print the same resolved directory:
 
 ```bash
-readlink -f "$HOME/.agents/skills/markdown-writing"
-readlink -f "$HOME/.claude/skills/markdown-writing"
-readlink -f "$HOME/.codex/skills/markdown-writing"
+readlink -f "$HOME/.agents/skills/$skill_name"
+readlink -f "$HOME/.claude/skills/$skill_name"
+readlink -f "$HOME/.codex/skills/$skill_name"
 ```
 
 Start a fresh session so the client can discover the new skill.
-In Codex, explicitly invoke `$markdown-writing`.
-In Claude Code, explicitly invoke `/markdown-writing`.
-Ask for a review of a small disposable document without permission to change other files.
-Verify that the client loads this checkout's skill and follows its rules.
+Use the selected skill's usage instructions and the client's invocation mechanism.
+Choose a small task from that skill's validation scenarios and limit its permitted side effects.
+Verify that the client loads the intended installed files and follows the skill's instructions.
 
 Resolving links only proves filesystem wiring.
 It does not prove that a client discovered or invoked the skill.
-Record live tests separately in [validation](validation.md).
+Record live test results with the selected skill, following the [validation guidance](validation.md).
 
 ## Update or remove
 
@@ -133,10 +136,10 @@ Do not promise one local installation for every LLM provider or every hosted pro
 
 The commands above target Linux, including Omarchy.
 macOS and Windows users must adapt the symbolic-link commands and account for filesystem permissions.
-The skill instructions themselves do not depend on Linux.
+Each skill documents its own platform requirements.
 
 Keep credentials, client settings, trust decisions, and hook registrations outside the shared skill folder.
-This repository registers no hooks and grants no tool permissions.
+These shared installation procedures register no hooks and grant no tool permissions.
 
 ## See also
 
