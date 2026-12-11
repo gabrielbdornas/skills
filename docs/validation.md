@@ -21,15 +21,15 @@ Passing one skill's tests says nothing about another skill.
 | --- | --- |
 | [markdown-writing](../skills/markdown-writing/README.md) | [Markdown writing validation](../skills/markdown-writing/references/validation.md) |
 
-## Client compatibility evidence
+## Agent application compatibility evidence
 
 Distinguish these checks when reporting support:
 
 -   Filesystem registration resolves to the intended files.
--   A fresh client session discovers and loads the skill.
+-   A fresh session in the agent application discovers and loads the skill.
 -   A realistic task produces the expected result within the authorized scope.
 
-Record the client version and relevant environment when testing compatibility.
+Record the application version and relevant environment when testing compatibility.
 Do not describe a live invocation as tested merely because a symbolic link resolves.
 Keep domain-specific scenarios and results with the skill they validate.
 

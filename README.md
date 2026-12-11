@@ -12,15 +12,15 @@ Each folder in `skills/` is an independent skill using the [Agent Skills format]
 ## Install and use
 
 Choose a skill from the catalog and follow its usage instructions.
-Skills respect applicable project instructions and require a compatible client to discover and load them.
+Skills respect applicable project instructions and require a compatible agent application to discover and load them.
 
 The [installation guide](docs/installation.md) explains two approaches:
 
 -   Install selected skills from GitHub with the optional Skills CLI and update them deliberately.
--   Link to a local checkout for development, sharing the same files across clients.
+-   Link to a local checkout for development, sharing the same files across agent applications.
 
 You can install one skill or the whole collection.
-Client-specific registration paths may differ even when clients share the same skill files.
+Registration paths may differ even when agent applications share the same skill files.
 
 ## Dependencies and setup
 
@@ -55,9 +55,9 @@ References, scripts, assets, and tests belong with the skill when needed.
 
 ## Compatibility
 
-Skills share a common format while clients control discovery, invocation, permissions, and available tools.
+Skills share a common format while agent applications control discovery, invocation, permissions, and available tools.
 A local installation does not make a skill available to every model or hosted application.
-The [validation guide](docs/validation.md) explains the difference between installation checks and demonstrated client compatibility.
+The [validation guide](docs/validation.md) explains the difference between installation checks and demonstrated application compatibility.
 
 ## Contributing and sharing
 

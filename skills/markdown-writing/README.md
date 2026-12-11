@@ -11,7 +11,7 @@ Install this skill for Claude Code and Codex with the optional Skills CLI:
 npx skills add gabrielbdornas/skills --skill markdown-writing --global --agent claude-code codex
 ```
 
-Choose the symlink method to share one installed copy.
+At the `Installation method` prompt, select `Symlink (Recommended)` with the arrow keys and press Enter to share one installed copy.
 The collection's shared installation guide covers local development links and other registration choices.
 This skill's instructions require no runtime packages.
 
@@ -20,7 +20,7 @@ This skill's instructions require no runtime packages.
 Ask your agent to use `markdown-writing` to review a README, write documentation, or prepare an issue body.
 In Codex, explicitly invoke `$markdown-writing`.
 In Claude Code, explicitly invoke `/markdown-writing`.
-An installed skill still needs a compatible client to discover and load it.
+An installed skill still needs a compatible agent application to discover and load it.
 
 Example requests:
 
