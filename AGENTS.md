@@ -5,23 +5,35 @@
 This repository stores independently installable Agent Skills.
 Keep common skill instructions usable by multiple clients.
 Document client-specific integrations separately.
+Keep domain-specific behavior, formatting rules, tool configuration, and validation procedures with the skill they belong to.
+Do not promote one skill's conventions into requirements for the whole collection.
 
 ## Authoring
 
 -   Keep each skill in `skills/<name>/` with a matching YAML `name` and a useful `description` in `SKILL.md`.
--   State operational rules explicitly instead of relying on a named external style guide.
+-   State operational rules explicitly instead of relying on an unexplained external convention.
 -   Use relative links for bundled resources.
 -   Read references only when the current task needs them.
--   Preserve user scope, local file ownership, original quotations, and existing project conventions.
--   Do not install tools, register hooks, or change client settings as a side effect of invoking a writing skill.
--   Use sentence case, preserve proper names, and write one prose sentence per source line without character-count wrapping.
--   Do not join prose clauses with em dashes, en dashes, spaced hyphens, or semicolons.
+-   Respect the user's requested scope, file ownership, and existing project conventions.
+
+## Dependencies and setup
+
+Keep collection-wide policies in the root README and tool-specific requirements in the relevant skill's instructions or references.
+When creating or updating a skill, document which tools are required and which are optional.
+Tell the agent to reuse existing tools before proposing an installation.
+If a required tool is missing, explain why it is needed and ask before installing it unless the user has already authorized that installation.
+Do not request the same authorization again.
+Keep optional tools optional and continue work that does not depend on them.
+Installing or invoking a skill alone does not authorize installing dependencies, changing project or client configuration, or registering hooks.
+Carry out setup changes when they are within the user's authorized task.
 
 ## Verification
 
-Follow `docs/validation.md` when changing the Markdown skill or its configurations.
-Keep optional tooling optional.
-Report skipped checks and distinguish filesystem wiring from live client invocation.
+Validate the changed skill's metadata, bundled resource links, and relevant behavior.
+Follow that skill's documented validation procedure and run checks appropriate to the change.
+Do not require another skill's tooling or test suite for unrelated changes.
+Report what was checked, what was skipped, and any remaining limitations.
+Distinguish installation and filesystem checks from live client invocation before claiming compatibility.
 
 ## Git
 

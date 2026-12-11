@@ -9,8 +9,13 @@ Each folder in `skills/` is an independent skill using the [Agent Skills format]
 | --- | --- | --- |
 | [markdown-writing](skills/markdown-writing/SKILL.md) | Write and review Markdown with clear prose, explicit formatting rules, and renderer awareness | None for the instructions |
 
-Markdownlint is an optional checker, not a dependency of the skill.
-Installing a skill does not install tools, modify project configuration, or enable hooks.
+Each skill documents its required and optional tools in its own instructions.
+Installing a skill makes its instructions and bundled resources available to the agent.
+It does not automatically install those tools, change project configuration, or enable hooks.
+
+Skills use existing tools when available.
+If a required tool is missing, the agent explains what is needed and asks before installing it, unless the user has already authorized that installation.
+Optional tools remain optional and do not block work that can proceed without them.
 
 ## Install and use
 
@@ -69,7 +74,8 @@ Do not advertise a client as tested until both have been checked.
 ## Development and sharing
 
 See [validation](docs/validation.md) for the automated checks and editorial scenarios.
-No package manager installation is needed to read or use this collection.
+No package manager installation is needed to read this collection.
+Runtime requirements depend on the selected skill.
 
 The source is published at [gabrielbdornas/skills](https://github.com/gabrielbdornas/skills).
 Share a repository URL and the name of the desired skill.
