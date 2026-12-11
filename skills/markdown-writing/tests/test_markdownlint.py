@@ -8,8 +8,8 @@ import tempfile
 import unittest
 
 
-ROOT = Path(__file__).resolve().parents[1]
-ASSETS = ROOT / "skills" / "markdown-writing" / "assets"
+SKILL_ROOT = Path(__file__).resolve().parents[1]
+ASSETS = SKILL_ROOT / "assets"
 
 
 class MarkdownProfiles(unittest.TestCase):

@@ -8,11 +8,25 @@ Document client-specific integrations separately.
 Keep domain-specific behavior, formatting rules, tool configuration, and validation procedures with the skill they belong to.
 Do not promote one skill's conventions into requirements for the whole collection.
 
+## Documentation ownership
+
+-   Root `README.md`: collection overview, skill catalog, installation choices, compatibility, and license.
+-   Root `AGENTS.md`: contributor requirements and collection-wide authoring policies.
+-   `docs/installation.md`: shared installation and client registration procedures using a selected skill name.
+-   `docs/validation.md`: general review principles and an index of individual validation procedures.
+-   `skills/<name>/README.md`: human-facing purpose, usage, dependencies, and navigation for that skill.
+-   `skills/<name>/SKILL.md`: agent-facing discovery metadata and operational instructions.
+-   Each skill's supporting folders: its references, scripts, assets, tests, and validation evidence as needed.
+
+Keep named skills in root catalogs and navigation links rather than using one as the default subject of collection instructions.
+Keep individually installed skills self-contained, with no required resources outside their own folder.
+
 ## Authoring
 
 -   Keep each skill in `skills/<name>/` with a matching YAML `name` and a useful `description` in `SKILL.md`.
 -   State operational rules explicitly instead of relying on an unexplained external convention.
 -   Use relative links for bundled resources.
+-   Keep tests and domain-specific validation procedures inside the skill they exercise.
 -   Read references only when the current task needs them.
 -   Respect the user's requested scope, file ownership, and existing project conventions.
 
@@ -34,6 +48,11 @@ Follow that skill's documented validation procedure and run checks appropriate t
 Do not require another skill's tooling or test suite for unrelated changes.
 Report what was checked, what was skipped, and any remaining limitations.
 Distinguish installation and filesystem checks from live client invocation before claiming compatibility.
+
+## Publishing
+
+Do not publish private source material, credentials, or machine-specific settings with a skill.
+Preserve licensing and source attribution for bundled third-party material.
 
 ## Git
 
